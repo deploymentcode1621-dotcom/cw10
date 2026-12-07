@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  @apply bg-cream text-ink-800 antialiased;
+  font-family: var(--font-sans), var(--font-deva), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Marathi: use Devanagari-friendly font + a little more line-height */
+html[lang="mr"] body {
+  font-family: var(--font-deva), var(--font-sans), system-ui, sans-serif;
+  line-height: 1.7;
+}
+html[lang="mr"] .font-display {
+  font-family: var(--font-deva), var(--font-display), serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+::selection {
+  background: #b4e2d9;
+  color: #0d2830;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .section-y {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sage-300/60;
+  }
+  .btn-primary {
+    @apply btn bg-sage-600 text-white shadow-soft hover:-translate-y-0.5 hover:bg-sage-700 hover:shadow-lift;
+  }
+  .btn-blush {
+    @apply btn bg-blush-500 text-white shadow-soft hover:-translate-y-0.5 hover:bg-blush-600 hover:shadow-lift;
+  }
+  .btn-ghost {
+    @apply btn border border-sage-300 bg-white/70 text-sage-800 backdrop-blur hover:-translate-y-0.5 hover:bg-white;
+  }
+  .btn-alert {
+    @apply btn bg-alert-600 text-white shadow-soft hover:-translate-y-0.5 hover:bg-alert-700;
+  }
+  .card {
+    @apply rounded-3xl border border-sage-100 bg-white shadow-soft;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-sage-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-sage-700;
+  }
+  .grid-dots {
+    background-image: radial-gradient(rgba(54, 154, 141, 0.22) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ECG trace draw-on animation (EcgLine) */
+.ecg-trace {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: ecg-draw 3.2s ease-in-out infinite;
+}
+@keyframes ecg-draw {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  75% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}

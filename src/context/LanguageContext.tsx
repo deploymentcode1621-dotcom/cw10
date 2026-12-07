@@ -1,95 +1,85 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useSyncExternalStore,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
 
-type Language = "en" | "mr";
+export type Lang = "en" | "mr";
 
-interface LanguageContextType {
-  language: Language;
-  setLanguage: (language: Language) => void;
+/**
+ * Bilingual helper.
+ *  - In components:   const { t, b } = useLang();
+ *                     t("English text", "मराठी मजकूर")     // inline pair
+ *                     b(item.title)                        // data objects shaped { en, mr }
+ *  Because both languages sit side-by-side, any edit to one is immediately
+ *  visible next to its translation — nothing can be forgotten.
+ */
+interface Ctx {
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  toggle: () => void;
+  t: (en: string, mr: string) => string;
+  b: (v: { en: string; mr: string }) => string;
 }
 
-const STORAGE_KEY = "language";
-const CHANGE_EVENT = "app-language-change";
+const KEY = "ashwini-lang";
+const EVT = "ashwini-lang-change";
+let fallback: Lang = "en";
 
-let fallbackLanguage: Language = "en";
-
-const LanguageContext = createContext<LanguageContextType>({
-  language: "en",
-  setLanguage: () => {},
+const LanguageContext = createContext<Ctx>({
+  lang: "en",
+  setLang: () => {},
+  toggle: () => {},
+  t: (en) => en,
+  b: (v) => v.en,
 });
 
-function getSnapshot(): Language {
+const getSnapshot = (): Lang => {
   try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-
-    return saved === "en" || saved === "mr"
-      ? saved
-      : fallbackLanguage;
+    const s = window.localStorage.getItem(KEY);
+    return s === "mr" || s === "en" ? s : fallback;
   } catch {
-    return fallbackLanguage;
+    return fallback;
   }
-}
+};
+const getServerSnapshot = (): Lang => "en";
 
-function getServerSnapshot(): Language {
-  return "en";
-}
-
-function subscribe(onChange: () => void) {
-  const handleStorage = (event: StorageEvent) => {
-    if (event.key === STORAGE_KEY || event.key === null) {
-      onChange();
-    }
+function subscribe(cb: () => void) {
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === KEY || e.key === null) cb();
   };
-
-  window.addEventListener("storage", handleStorage);
-  window.addEventListener(CHANGE_EVENT, onChange);
-
+  window.addEventListener("storage", onStorage);
+  window.addEventListener(EVT, cb);
   return () => {
-    window.removeEventListener("storage", handleStorage);
-    window.removeEventListener(CHANGE_EVENT, onChange);
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener(EVT, cb);
   };
 }
 
-function updateLanguage(language: Language) {
-  fallbackLanguage = language;
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  try {
-    window.localStorage.setItem(STORAGE_KEY, language);
-  } catch {
-    // Keep language switching available when storage is blocked.
-  }
+  const setLang = useCallback((l: Lang) => {
+    fallback = l;
+    try {
+      window.localStorage.setItem(KEY, l);
+    } catch {
+      /* storage blocked – keep in memory */
+    }
+    window.dispatchEvent(new Event(EVT));
+  }, []);
 
-  // Notify subscribers in the current browser tab.
-  window.dispatchEvent(new Event(CHANGE_EVENT));
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  const value: Ctx = {
+    lang,
+    setLang,
+    toggle: () => setLang(lang === "en" ? "mr" : "en"),
+    t: (en, mr) => (lang === "mr" ? mr : en),
+    b: (v) => (lang === "mr" ? v.mr : v.en),
+  };
+
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
-export function LanguageProvider({
-  children,
-}: {
-  children: ReactNode;
-}) {
-  const language = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot,
-  );
-
-  return (
-    <LanguageContext.Provider
-      value={{
-        language,
-        setLanguage: updateLanguage,
-      }}
-    >
-      {children}
-    </LanguageContext.Provider>
-  );
-}
-
-export const useLanguage = () => useContext(LanguageContext);
+export const useLang = () => useContext(LanguageContext);

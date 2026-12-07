@@ -1,31 +1,37 @@
-import type { Metadata } from "next";
-import HeroSection from "@/components/sections/HeroSection";
-import StatsSection from "@/components/sections/StatsSection";
-import AboutSnippet from "@/components/sections/AboutSnippet";
-import StrokeAwarenessSection from "@/components/sections/StrokeAwarenessSection"
-import ServicesSection from "@/components/sections/ServicesSection";
-import DoctorsSection from "@/components/sections/DoctorsSection";
-// import TestimonialsSection from "@/components/sections/TestimonialsSection";
-import CTASection from "@/components/sections/CTASection";
-import VisonMission from "@/components/sections/VsionandMisson";
-export const metadata: Metadata = {
-  title: "Ashwini Accident & Neuro Care Center | Best Hospital in Latur",
-  description:
-    "Ashwini Accident & Neuro Care Center — Latur's premier hospital for Neurology, Neurosurgery, Spine Surgery, Trauma & Emergency Care. 24/7 services with expert doctors.",
-};
+import { Hero } from "@/components/home/Hero";
+import { Marquee } from "@/components/home/Marquee";
+import { Glance } from "@/components/home/Glance";
+import { CathLabSpotlight } from "@/components/home/CathLabSpotlight";
+import { SymptomNavigator } from "@/components/home/SymptomNavigator";
+import { StrokeSection } from "@/components/home/StrokeSection";
+import { TechTabs } from "@/components/home/TechTabs";
+import { CareJourney } from "@/components/home/CareJourney";
+import { DoctorsPreview } from "@/components/home/DoctorsPreview";
+import { FaqSection } from "@/components/home/FaqSection";
+import { CtaSection } from "@/components/home/CtaSection";
+import { JsonLd } from "@/lib/seo";
+import { faqs } from "@/data/faqs";
 
 export default function HomePage() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q.en, acceptedAnswer: { "@type": "Answer", text: f.a.en } })),
+  };
   return (
     <>
-      <HeroSection />
-      <StatsSection />
-      <AboutSnippet />
-      <StrokeAwarenessSection/>
-      <ServicesSection />
-      <DoctorsSection />
-      {/* <TestimonialsSection /> */}
-      <VisonMission />
-      <CTASection />
+      <JsonLd data={faqSchema} />
+      <Hero />
+      <Marquee />
+      <Glance />
+      <CathLabSpotlight />
+      <SymptomNavigator />
+      <StrokeSection />
+      <TechTabs />
+      <CareJourney />
+      <DoctorsPreview />
+      <FaqSection />
+      <CtaSection />
     </>
   );
 }

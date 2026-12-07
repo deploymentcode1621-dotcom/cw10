@@ -1,0 +1,68 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { Languages } from "lucide-react";
+import { useLang } from "@/context/LanguageContext";
+import { cn } from "@/lib/utils";
+
+/**
+ * English ⇄ मराठी switch. The whole site (all pages, forms, menus) changes language instantly.
+ *  - compact (default in the navbar): a small round icon button with a tiny badge of the current language.
+ *  - full: the EN | मराठी segmented switch (used inside the mobile drawer).
+ */
+export function LanguageToggle({ className, glass = false, variant = "compact" }: { className?: string; glass?: boolean; variant?: "compact" | "full" }) {
+  const { lang, setLang, toggle } = useLang();
+
+  if (variant === "compact") {
+    const next = lang === "en" ? "मराठी" : "English";
+    return (
+      <button
+        type="button"
+        onClick={toggle}
+        title={`Language / भाषा: ${next}`}
+        aria-label={`Switch language to ${next} / भाषा बदला`}
+        className={cn(
+          "group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 hover:scale-105",
+          glass ? "border-white/40 bg-white/10 text-white backdrop-blur-md hover:bg-white/20" : "border-sage-200 bg-white text-sage-700 shadow-sm hover:border-sage-300 hover:bg-sage-50",
+          className
+        )}
+      >
+        <Languages className="h-[18px] w-[18px] transition-transform duration-500 group-hover:rotate-12" aria-hidden />
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={lang}
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 500, damping: 26 }}
+            className="absolute -bottom-1 -right-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-blush-500 px-1 text-[9px] font-bold leading-none text-white ring-2 ring-white"
+          >
+            {lang === "en" ? "EN" : "म"}
+          </motion.span>
+        </AnimatePresence>
+      </button>
+    );
+  }
+
+  const opts = [
+    { k: "en" as const, label: "EN" },
+    { k: "mr" as const, label: "मराठी" },
+  ];
+  return (
+    <div role="group" aria-label="Language / भाषा" className={cn("relative flex items-center rounded-full border p-1 transition-colors duration-300", glass ? "border-white/40 bg-white/10 backdrop-blur-md" : "border-sage-200 bg-white shadow-sm", className)}>
+      <Languages className={cn("ml-2 mr-1 h-4 w-4", glass ? "text-white" : "text-sage-600")} aria-hidden />
+      {opts.map((o) => (
+        <button
+          key={o.k}
+          type="button"
+          onClick={() => setLang(o.k)}
+          aria-pressed={lang === o.k}
+          className={cn("relative z-10 rounded-full px-3 py-1 text-xs font-bold transition-colors", lang === o.k ? "text-white" : glass ? "text-white/85 hover:text-white" : "text-sage-700 hover:text-sage-900")}
+        >
+          {lang === o.k && <motion.span layoutId="lang-pill" className="absolute inset-0 -z-10 rounded-full bg-sage-600" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}

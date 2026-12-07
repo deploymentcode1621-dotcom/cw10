@@ -1,76 +1,105 @@
-import type { GalleryImage } from "@/types";
+import { bi, type Bi } from "./bi";
 
-export const galleryImages: GalleryImage[] = [
+export type GalleryCategory = "all" | "care" | "surgery" | "facility";
+
+export interface GalleryItem {
+  src: string;
+  title: Bi;
+  caption: Bi;
+  category: Exclude<GalleryCategory, "all">;
+  /** tall photos span two rows in the grid */
+  tall?: boolean;
+  wide?: boolean;
+}
+
+/** Real photos of the centre. Files live in /public/images/gallery/. */
+export const gallery: GalleryItem[] = [
   {
-    id: "g1",
-    src: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=600&h=400&fit=crop",
-    alt: "Hospital Reception",
+    src: "/images/gallery/cath-lab.jpg",
+    title: bi("Cath Lab & DSA", "कॅथ लॅब व डीएसए"),
+    caption: bi("Philips Azurion 5M20 for brain and heart blood-vessel studies", "मेंदू व हृदयाच्या रक्तवाहिन्यांच्या तपासणीसाठी फिलिप्स अझुरियन ५एम२०"),
+    category: "surgery",
+    wide: true,
+  },
+  {
+    src: "/images/gallery/reception.jpg",
+    title: bi("Reception & OPD", "रिसेप्शन व ओपीडी"),
+    caption: bi("Front desk for OPD and diagnostics", "ओपीडी व तपासण्यांसाठी स्वागत कक्ष"),
     category: "facility",
-    caption: "Modern reception & patient registration area",
-    span: "tall",
   },
   {
-    id: "g2",
-    src: "https://images.unsplash.com/photo-1516549655169-df83a0774514?w=600&h=400&fit=crop",
-    alt: "MRI Scanner Room",
-    category: "equipment",
-    caption: "3 Tesla MRI Scanner — advanced neuroimaging",
-    span: "wide",
+    src: "/images/gallery/icu-entrance.jpg",
+    title: bi("ICU entrance", "आयसीयू प्रवेशद्वार"),
+    caption: bi("Controlled entry to the intensive care unit", "अतिदक्षता विभागाचे नियंत्रित प्रवेशद्वार"),
+    category: "care",
+    tall: true,
   },
   {
-    id: "g3",
-    src: "https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=600&h=400&fit=crop",
-    alt: "ICU Monitoring",
-    category: "ward",
-    caption: "Neuro-ICU with 24/7 multi-parameter monitoring",
-    span: "normal",
+    src: "/images/gallery/operation-theatre-1.jpg",
+    title: bi("Modular operation theatre", "मॉड्युलर ऑपरेशन थिएटर"),
+    caption: bi("Steel-panelled OT with ceiling pendants and anaesthesia workstation", "सीलिंग पेंडंट व ॲनेस्थेशिया वर्कस्टेशनसह मॉड्युलर ओटी"),
+    category: "surgery",
   },
   {
-    id: "g4",
-    src: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop",
-    alt: "Operation Theatre",
+    src: "/images/gallery/icu-1.jpg",
+    title: bi("Air-conditioned ICU", "वातानुकुलीत आयसीयू"),
+    caption: bi("Monitored beds with central oxygen and suction", "सेंट्रल ऑक्सिजन व सक्शनसह मॉनिटर असलेले बेड्स"),
+    category: "care",
+  },
+  {
+    src: "/images/gallery/operation-theatre-2.jpg",
+    title: bi("Neuro & spine OT", "न्यूरो व स्पाईन ओटी"),
+    caption: bi("Theatre equipped with C-arm imaging for brain and spine surgery", "मेंदू व मणक्याच्या शस्त्रक्रियेसाठी सी-आर्म इमेजिंगसह ओटी"),
+    category: "surgery",
+  },
+  {
+    src: "/images/gallery/why-i-am-doctor.jpg",
+    title: bi("Why I am a doctor", "मी डॉक्टर का आहे"),
+    caption: bi("The pledge that greets every visitor", "प्रत्येक भेट देणाऱ्याचे स्वागत करणारी शपथ"),
     category: "facility",
-    caption: "State-of-the-art neurosurgery operating theatre",
-    span: "wide",
+    tall: true,
   },
   {
-    id: "g5",
-    src: "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&h=400&fit=crop",
-    alt: "Medical Team",
-    category: "team",
-    caption: "Our multidisciplinary neurological care team",
-    span: "normal",
+    src: "/images/gallery/icu-2.jpg",
+    title: bi("Intensive care ward", "अतिदक्षता वॉर्ड"),
+    caption: bi("Round-the-clock nursing at every bed", "प्रत्येक बेडवर २४ तास नर्सिंग सेवा"),
+    category: "care",
   },
   {
-    id: "g6",
-    src: "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=600&h=400&fit=crop",
-    alt: "CT Scanner",
-    category: "equipment",
-    caption: "128-slice CT scanner for emergency neuroimaging",
-    span: "tall",
+    src: "/images/gallery/icu-nursing-station.jpg",
+    title: bi("ICU nursing station", "आयसीयू नर्सिंग स्टेशन"),
+    caption: bi("Central monitoring and nursing desk", "सेंट्रल मॉनिटरिंग व नर्सिंग डेस्क"),
+    category: "care",
   },
   {
-    id: "g7",
-    src: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&h=400&fit=crop",
-    alt: "Patient Ward",
-    category: "ward",
-    caption: "Comfortable private and semi-private patient rooms",
-    span: "normal",
+    src: "/images/gallery/patient-room.jpg",
+    title: bi("Patient room", "रुग्ण कक्ष"),
+    caption: bi("Clean, calm rooms for recovery", "बरे होण्यासाठी स्वच्छ व शांत कक्ष"),
+    category: "care",
   },
   {
-    id: "g8",
-    src: "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=600&h=400&fit=crop",
-    alt: "Emergency Department",
+    src: "/images/gallery/waiting-area.jpg",
+    title: bi("Family waiting area", "नातेवाईकांसाठी प्रतीक्षा कक्ष"),
+    caption: bi("Spacious seating for relatives", "नातेवाईकांसाठी प्रशस्त बैठक व्यवस्था"),
     category: "facility",
-    caption: "24/7 emergency department with rapid triage",
-    span: "big",
   },
   {
-    id: "g9",
-    src: "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=600&h=400&fit=crop",
-    alt: "Surgical Team",
-    category: "team",
-    caption: "Expert surgical team during a complex procedure",
-    span: "normal",
+    src: "/images/gallery/consultation-room.jpg",
+    title: bi("Consultation room", "तपासणी कक्ष"),
+    caption: bi("Where the doctor meets patients and families", "जेथे डॉक्टर रुग्ण व नातेवाईकांना भेटतात"),
+    category: "facility",
   },
+  {
+    src: "/images/gallery/doctor-cabin-door.jpg",
+    title: bi("Doctor's cabin", "डॉक्टरांची केबिन"),
+    caption: bi("Consulting chambers on the OPD floor", "ओपीडी मजल्यावरील तपासणी कक्ष"),
+    category: "facility",
+  },
+];
+
+export const galleryCategories: { k: GalleryCategory; label: Bi }[] = [
+  { k: "all", label: bi("All", "सर्व") },
+  { k: "care", label: bi("ICU & wards", "आयसीयू व वॉर्ड") },
+  { k: "surgery", label: bi("OT & Cath Lab", "ओटी व कॅथ लॅब") },
+  { k: "facility", label: bi("Hospital", "रुग्णालय") },
 ];

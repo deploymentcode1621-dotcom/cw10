@@ -1,162 +1,156 @@
-import type { Service } from "@/types";
+import { bi, type Bi } from "./bi";
 
-/**
- * Editorial draft revised on 2026-10-29; clinical approval is pending.
- * Basis: NMC notice dated 2026-10-06, sections 7.2, 8.1, 8.3 and 9.1.
- * Before publication, confirm EACH listed department and feature with the hospital.
- * Delete services/features that are not actually available; a disclaimer is not verification.
- * No scanner specification, procedure, specialist roster or 24x7 coverage is verified here.
- * isEmergency is false to suppress the existing UI's unverified 24x7 badge;
- * this does NOT mean the service cannot treat emergencies.
- * Restore that badge only after documented confirmation of continuous coverage.
- * Images below are neutral illustrations, not photographs of hospital facilities.
- * AI-assisted draft: retain an appropriate visible source disclosure where required
- * by section 7.2; this code comment alone is not a public disclosure.
- * Keep clinical reviewer, approval date and verification evidence in internal records.
- */
+export type IconKey =
+  | "brain" | "ambulance" | "bone" | "scan" | "heart" | "activity" | "zap" | "stethoscope"
+  | "bed" | "wind" | "monitor" | "waves" | "users" | "shield" | "baby";
 
-// Self-contained illustration avoids stock photographs and missing image files.
-const serviceIllustration =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="600" height="400" fill="#e6f4f1"/><circle cx="300" cy="180" r="85" fill="#c4e4df"/><path d="M285 130h30v35h35v30h-35v35h-30v-35h-35v-30h35z" fill="#176c65"/><text x="300" y="315" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#23534e">Service information</text></svg>',
-  );
+export interface Service {
+  slug: string;
+  icon: IconKey;
+  title: Bi;
+  short: Bi;
+  long: Bi;
+  points: Bi[];
+  /** optional link to the related health guide */
+  guide?: string;
+}
 
+/** Every service below is taken from the hospital brochure ("उपलब्ध सुविधा"). */
 export const services: Service[] = [
   {
-    id: "neurology",
-    title: "Neurology",
-    slug: "neurology",
-    shortDescription: "Assessment and management of conditions affecting the brain, spinal cord, nerves and muscles.",
-    fullDescription: "Neurology concerns conditions of the nervous system, including headaches, seizures, movement disorders and peripheral nerve disorders. Assessment may include a medical history, neurological examination and investigations when clinically indicated. Treatment and follow-up depend on the diagnosis and individual clinical needs.",
-    icon: "Brain",
-    image: serviceIllustration,
-    features: [
-      "Neurological assessment",
-      "Headache and migraine assessment",
-      "Seizure assessment and follow-up",
-      "Movement disorder assessment",
-      "Peripheral nerve disorder assessment",
+    slug: "stroke-care",
+    icon: "brain",
+    title: bi("Stroke / Paralysis Care", "स्ट्रोक / पॅरालिसिस उपचार"),
+    short: bi("Specialised stroke care centre for brain attack, paralysis and loss of speech or balance.", "मेंदूचा झटका, लकवा, अर्धांगवायू यावर उपचार करणारे विशेष स्ट्रोक केअर सेंटर."),
+    long: bi(
+      "A stroke happens when the blood supply to a part of the brain is cut off by a clot or a bleed. It is an emergency, and treatment works best when it starts early. Ashwini Neuro Care runs a specialised stroke care centre with round-the-clock ambulance support, a high-speed CT scanner, a 1.5 T MRI and a dedicated stroke helpline.",
+      "मेंदूच्या एखाद्या भागाचा रक्तपुरवठा रक्तवाहिनीतील गुठळीमुळे किंवा रक्तस्रावामुळे खंडित झाल्यास मेंदूचा झटका (स्ट्रोक) येतो. ही एक आपत्कालीन स्थिती आहे आणि उपचार लवकर सुरू केल्यास अधिक फायदा होतो. अश्विनी न्यूरो केअर येथे २४ तास रुग्णवाहिका, हाय-स्पीड सीटी स्कॅन, १.५ टी एमआरआय आणि स्ट्रोक हेल्पलाइनसह विशेष स्ट्रोक केअर सेंटर उपलब्ध आहे."
+    ),
+    points: [
+      bi("Stroke helpline: 848284 3108", "स्ट्रोक हेल्पलाइन: ८४८२८४ ३१०८"),
+      bi("Rapid brain imaging with CT and MRI", "सीटी आणि एमआरआयद्वारे मेंदूची तातडीची तपासणी"),
+      bi("Treatment of paralysis, brain attack and brain haemorrhage", "पक्षाघात, ब्रेन अटॅक व मेंदूतील रक्तस्रावावर उपचार"),
+      bi("Cath Lab & DSA for blood-vessel blockages", "रक्तवाहिन्यांमधील अडथळ्यांसाठी कॅथ लॅब व डीएसए"),
+      bi("Physiotherapy department for recovery", "पुनर्वसनासाठी स्वतंत्र फिजीओथेरपी विभाग"),
     ],
-    isEmergency: false,
+    guide: "stroke",
   },
   {
-    id: "neurosurgery",
-    title: "Neurosurgery",
-    slug: "neurosurgery",
-    shortDescription: "Surgical assessment of conditions affecting the brain, spine and peripheral nerves.",
-    fullDescription: "Neurosurgical assessment considers whether a condition affecting the brain, spine or peripheral nerves requires surgical treatment. Investigation findings, non-surgical options, potential benefits, risks and follow-up needs are discussed as part of clinical decision-making. The procedure offered depends on the diagnosis and the hospital’s confirmed facilities and surgical scope.",
-    icon: "Stethoscope",
-    image: serviceIllustration,
-    features: [
-      "Brain condition assessment",
-      "Spinal condition assessment",
-      "Head injury assessment",
-      "Review of investigation findings",
-      "Discussion of surgical and non-surgical options",
+    slug: "head-injury-trauma",
+    icon: "ambulance",
+    title: bi("Head Injury & Accident Care", "हेड इंजुरी व ॲक्सिडेंट उपचार"),
+    short: bi("Immediate treatment for accidents and head injuries, backed by CT and neurosurgery.", "अपघात व डोक्याच्या दुखापतीवर तात्काळ उपचार — सीटी व न्यूरोसर्जरीच्या सुविधेसह."),
+    long: bi(
+      "After a road accident or a fall, a quick scan and a neurosurgeon's assessment can make all the difference. The centre offers immediate accident care, CT scanning for brain bleeds and skull or spine fractures, and an air-conditioned ICU, supported by a 24-hour ambulance service.",
+      "रस्ते अपघात किंवा पडल्यानंतर तातडीने स्कॅन आणि न्यूरोसर्जनची तपासणी होणे अत्यंत महत्त्वाचे असते. येथे ॲक्सिडेंटवरील तात्काळ उपचार, मेंदूतील रक्तस्राव तसेच कवटी व मणक्याच्या फ्रॅक्चरसाठी सीटी स्कॅन आणि वातानुकुलीत अतिदक्षता विभागाची सुविधा २४ तास रुग्णवाहिकेसह उपलब्ध आहे."
+    ),
+    points: [
+      bi("Immediate accident treatment facility", "ॲक्सिडेंटवरील तात्काळ उपचार सुविधा"),
+      bi("CT for extradural / subdural haemorrhage, intracerebral haematoma", "एक्स्ट्रा-ड्युरल / सबड्युरल हेमरेज, इंट्रासेरेब्रल हेमॅटोमासाठी सीटी"),
+      bi("Skull and spine fracture diagnosis", "कवटी व मणक्याच्या फ्रॅक्चरचे निदान"),
+      bi("3D-CT of face, knee, ankle, shoulder, elbow, foot and wrist", "चेहरा, गुडघा, घोटा, खांदा, कोपर, पाऊल व मनगटाचे ३डी-सीटी"),
+      bi("24-hour ambulance", "२४ तास रुग्णवाहिकेची सोय"),
     ],
-    isEmergency: false,
+    guide: "head-injury",
   },
   {
-    id: "spine-surgery",
-    title: "Spine Surgery",
+    slug: "brain-tumour-surgery",
+    icon: "stethoscope",
+    title: bi("Endoscopic Brain Tumour Surgery", "एन्डोस्कोपिक ब्रेन ट्यूमर सर्जरी"),
+    short: bi("Diagnosis with MRI and spectroscopy, and endoscopic brain tumour surgery.", "एमआरआय व स्पेक्ट्रोस्कोपीद्वारे निदान आणि एन्डोस्कोपिक ब्रेन ट्यूमर शस्त्रक्रिया."),
+    long: bi(
+      "Brain tumours need accurate imaging before any decision is made. The 1.5 T MRI supports spectroscopy, CSF flow study, BOLD fMRI and fibre tractography, and endoscopic brain tumour surgery is available under the care of a neurosurgeon.",
+      "ब्रेन ट्यूमरमध्ये कोणताही निर्णय घेण्यापूर्वी अचूक इमेजिंग आवश्यक असते. १.५ टी एमआरआयमध्ये स्पेक्ट्रोस्कोपी, सीएसएफ फ्लो स्टडी, बोल्ड एफएमआरआय व फायबर ट्रॅक्टोग्राफी या सुविधा आहेत आणि न्यूरोसर्जनच्या देखरेखीखाली एन्डोस्कोपिक ब्रेन ट्यूमर शस्त्रक्रिया उपलब्ध आहे."
+    ),
+    points: [
+      bi("Endoscopic brain tumour surgery", "एन्डोस्कोपिक ब्रेन ट्यूमर सर्जरी"),
+      bi("Spectroscopy, CSF flow study, BOLD fMRI, fibre tractography", "स्पेक्ट्रोस्कोपी, सीएसएफ फ्लो स्टडी, बोल्ड एफएमआरआय, फायबर ट्रॅक्टोग्राफी"),
+      bi("Early detection of tumours of brain, spine and body organs", "मेंदू, मणका व शरीरातील अवयवांच्या ट्यूमरचे निदान"),
+      bi("Neuro-ICU care after surgery", "शस्त्रक्रियेनंतर न्यूरो-आयसीयू देखभाल"),
+    ],
+    guide: "brain-tumour",
+  },
+  {
     slug: "spine-surgery",
-    shortDescription: "Assessment of spinal conditions and discussion of non-surgical and surgical treatment options.",
-    fullDescription: "Spine care concerns conditions affecting the neck and back, including disc disorders, spinal narrowing and spinal injuries. Assessment may include examination and imaging when indicated. Management may involve non-surgical treatment or surgery according to the diagnosis. The treating clinician explains the proposed treatment, alternatives, risks and follow-up requirements.",
-    icon: "Activity",
-    image: serviceIllustration,
-    features: [
-      "Neck and back assessment",
-      "Disc disorder assessment",
-      "Spinal narrowing assessment",
-      "Spinal injury assessment",
-      "Treatment planning and follow-up",
+    icon: "bone",
+    title: bi("Endoscopic Spine Surgery", "एन्डोस्कोपिक स्पाईन सर्जरी"),
+    short: bi("Assessment and endoscopic surgery for disc, spinal-cord and spinal injury problems.", "डिस्क, मणक्याचे आजार व दुखापतींसाठी तपासणी आणि एन्डोस्कोपिक शस्त्रक्रिया."),
+    long: bi(
+      "Neck pain, back pain and leg weakness often start in the spine. MRI shows discs, nerves and the spinal cord clearly, and endoscopic spine surgery is available when surgery is the right choice after assessment.",
+      "मानदुखी, पाठदुखी, कंबरदुखी व पायातील कमजोरी यांचे मूळ अनेकदा मणक्यात असते. एमआरआयमध्ये डिस्क, नसा व मज्जारज्जू स्पष्ट दिसतात आणि तपासणीनंतर शस्त्रक्रिया योग्य ठरल्यास एन्डोस्कोपिक स्पाईन सर्जरी उपलब्ध आहे."
+    ),
+    points: [
+      bi("Endoscopic spine surgery", "एन्डोस्कोपिक स्पाईन सर्जरी"),
+      bi("Diagnosis of disc prolapse, spinal-cord disease, spinal TB and cancer", "डिस्क प्रोलॅप्स, मणक्याचे आजार, मणक्याचा क्षयरोग व कॅन्सरचे निदान"),
+      bi("Joint, ligament and cartilage assessment by MRI", "एमआरआयद्वारे सांधे, लिगामेंट व कार्टिलेज तपासणी"),
+      bi("Dedicated physiotherapy department", "स्वतंत्र फिजीओथेरपी विभाग"),
     ],
-    isEmergency: false,
+    guide: "spine",
   },
   {
-    id: "trauma-care",
-    title: "Trauma Care",
-    slug: "trauma-care",
-    shortDescription: "Assessment and initial management of injuries, including head and spinal injuries.",
-    fullDescription: "Trauma care involves assessing injuries and determining the need for stabilisation, investigations, treatment or referral. Care depends on the nature and severity of the injury and the staff and facilities available. Transfer to another centre may be required when the necessary care is outside the hospital’s available scope.",
-    icon: "Ambulance",
-    image: serviceIllustration,
-    features: [
-      "Injury assessment",
-      "Head injury assessment",
-      "Spinal injury assessment",
-      "Initial stabilisation",
-      "Referral and transfer planning",
+    slug: "cath-lab-dsa",
+    icon: "activity",
+    title: bi("Cath Lab & DSA (Philips Azurion 5M20)", "कॅथ लॅब व डीएसए (फिलिप्स अझुरियन ५एम२०)"),
+    short: bi("Blood-vessel imaging and treatment of brain and body vessel blockages.", "मेंदू व शरीरातील रक्तवाहिन्यांचे इमेजिंग आणि अडथळ्यांवर उपचार."),
+    long: bi(
+      "The Cath Lab with DSA (Digital Subtraction Angiography) machine lets doctors see and treat problems inside blood vessels — blockages that supply the brain, weak vessel walls (aneurysm) and tangled vessels (AV malformation).",
+      "डीएसए (डिजिटल सबट्रॅक्शन अँजिओग्राफी) मशीनसह कॅथ लॅबमध्ये रक्तवाहिन्यांमधील समस्या — मेंदूला पुरवठा करणाऱ्या वाहिन्यांतील अडथळे, नसांचा फुगवटा (अन्युरिझम) व नसांची गुंतागुंत (एव्ही मॅलफॉर्मेशन) — पाहून त्यावर उपचार करता येतात."
+    ),
+    points: [
+      bi("Blockages in brain-supplying vessels", "मेंदूला पुरवठा करणाऱ्या वाहिन्यांतील अडथळे"),
+      bi("Aneurysm and AV malformation", "अन्युरिझम (नसांचा फुगवटा) व एव्ही मॅलफॉर्मेशन"),
+      bi("Cardiac angiography", "कार्डियाक अँजिओग्राफी"),
+      bi("Carotid artery stenosis, pulmonary embolism, acute limb ischaemia, renal artery stenosis", "कॅरोटिड आर्टरी स्टेनोसिस, पल्मोनरी एम्बोलिझम, ॲक्यूट लिंब इस्केमिया, रीनल आर्टरी स्टेनोसिस"),
     ],
-    isEmergency: false,
   },
   {
-    id: "emergency-care",
-    title: "Emergency Care",
-    slug: "emergency-care",
-    shortDescription: "Assessment and initial management of urgent illness and injury.",
-    fullDescription: "Emergency care involves assessing urgent illness or injury and determining the need for stabilisation, investigations, admission or referral. Treatment depends on clinical urgency and available resources. This page does not confirm round-the-clock staffing or availability of a particular specialist. In an emergency, seek immediate medical assistance; do not wait for a website enquiry response.",
-    icon: "AlertCircle",
-    image: serviceIllustration,
-    features: [
-      "Urgency assessment and triage",
-      "Initial clinical assessment",
-      "Stabilisation when indicated",
-      "Admission assessment",
-      "Referral and transfer planning",
+    slug: "mri-ct-imaging",
+    icon: "scan",
+    title: bi("MRI & CT Scan", "एमआरआय व सीटी स्कॅन"),
+    short: bi("1.5 T Siemens MAGNETOM Sempra MRI and a high-speed multislice Siemens SOMATOM CT.", "१.५ टी सिमेन्स मॅग्नेटोम सेम्प्रा एमआरआय आणि हाय-स्पीड मल्टीस्लाईस सिमेन्स सोमाटोम सीटी."),
+    long: bi(
+      "Both scanners are made by Siemens, Germany. The MRI can detect a stroke early and shows the brain, spine, joints and organs in detail. The high-speed multislice CT gives quick answers in head injury and also covers chest, face, joints and sinuses.",
+      "दोन्ही स्कॅनर जर्मनीतील सिमेन्स कंपनीचे आहेत. एमआरआयमुळे स्ट्रोकचे लवकर निदान होते तसेच मेंदू, मणका, सांधे व अवयवांची सविस्तर तपासणी होते. हाय-स्पीड मल्टीस्लाईस सीटीमुळे हेड इंजुरीमध्ये त्वरित निदान होते आणि छाती, चेहरा, सांधे व सायनसचीही तपासणी करता येते."
+    ),
+    points: [
+      bi("1.5 T MRI: stroke, epilepsy, facial palsy, trigeminal neuralgia, tumours", "१.५ टी एमआरआय: स्ट्रोक, एपिलेप्सी, फेशियल पाल्सी, ट्रायजेमिनल न्यूरॅल्जिया, ट्यूमर"),
+      bi("MRI of joints: osteoarthritis, ligament tear, cartilage degeneration, synovitis", "सांध्यांचा एमआरआय: ऑस्टिओ-आर्थरायटिस, लिगामेंट टीअर, कार्टिलेज डिजनरेशन, सायनोव्हायटिस"),
+      bi("CT head injury, skull & spine fractures, 3D-CT", "सीटी — हेड इंजुरी, कवटी व मणक्याचे फ्रॅक्चर, ३डी-सीटी"),
+      bi("CT-Thorax / HRCT, CT-PNS", "सीटी-थोरॅक्स / एचआरसीटी, सीटी-पीएनएस"),
     ],
-    isEmergency: false,
   },
   {
-    id: "icu-care",
-    title: "ICU Care",
-    slug: "icu-care",
-    shortDescription: "Monitoring and treatment of patients who require intensive care.",
-    fullDescription: "Intensive care involves monitoring and treatment for patients with critical illness or those requiring observation after a procedure. Admission and treatment depend on clinical assessment, bed availability, staffing and available equipment. The treating team discusses the care plan and relevant risks with the patient or an authorised representative as appropriate.",
-    icon: "Heart",
-    image: serviceIllustration,
-    features: [
-      "Assessment for intensive care admission",
-      "Patient monitoring",
-      "Review of treatment needs",
-      "Communication about the care plan",
-      "Transfer or discharge planning",
+    slug: "neuro-icu",
+    icon: "bed",
+    title: bi("ICU & Critical Care", "अतिदक्षता विभाग (आयसीयू)"),
+    short: bi("Well-equipped air-conditioned ICU with central monitors, ventilators and central oxygen.", "सुसज्ज वातानुकुलीत आयसीयू — सेंट्रल मॉनिटर्स, व्हेंटीलेटर्स व सेंट्रल ऑक्सिजनसह."),
+    long: bi(
+      "Critically ill neurological and accident patients are cared for in a well-equipped, air-conditioned ICU with central oxygen and suction, central monitors and up-to-date ventilators. Special and deluxe air-conditioned rooms are available for other patients.",
+      "गंभीर न्यूरोलॉजिकल व अपघातग्रस्त रुग्णांना सेंट्रल ऑक्सिजन व सक्शन सिस्टीम, सेंट्रल मॉनिटर्स आणि अद्ययावत व्हेंटीलेटर्ससह सुसज्ज वातानुकुलीत अतिदक्षता विभागात उपचार दिले जातात. इतर रुग्णांसाठी स्पेशल व डिलक्स वातानुकुलीत रूम्स उपलब्ध आहेत."
+    ),
+    points: [
+      bi("Air-conditioned ICU", "सुसज्ज व वातानुकुलीत अतिदक्षता विभाग"),
+      bi("Central oxygen & central suction", "सेंट्रल ऑक्सिजन व सेंट्रल सक्शन सिस्टीम"),
+      bi("Central monitoring and up-to-date ventilators", "सेंट्रल मॉनिटर्स व अद्ययावत व्हेंटीलेटर्स"),
+      bi("Special & deluxe air-conditioned rooms", "स्पेशल व डिलक्स वातानुकुलीत रूम्स"),
     ],
-    isEmergency: false,
   },
   {
-    id: "ct-scan",
-    title: "CT Scan",
-    slug: "ct-scan",
-    shortDescription: "Computed tomography imaging when requested for clinical assessment.",
-    fullDescription: "Computed tomography (CT) uses X-rays to produce cross-sectional images. The area examined and scanning protocol depend on the clinical request. Contrast may be used when indicated after assessment by the clinical team. Patients should inform the team about possible pregnancy, previous contrast reactions and relevant medical conditions. Available examinations and timings must be confirmed with the hospital.",
-    icon: "Scan",
-    image: serviceIllustration,
-    features: [
-      "Review of the imaging request",
-      "Preparation information",
-      "Assessment before contrast, when indicated",
-      "CT image acquisition",
-      "Radiology report",
+    slug: "diagnostics-rehab",
+    icon: "waves",
+    title: bi("EEG, EMG, Physiotherapy & Counselling", "ईईजी, ईएमजी, फिजीओथेरपी व समुपदेशन"),
+    short: bi("Brain and nerve tests, sonography, 2D Echo, physiotherapy and counselling under one roof.", "मेंदू व नसांच्या चाचण्या, सोनोग्राफी, 2D Echo, फिजीओथेरपी व समुपदेशन — एकाच छताखाली."),
+    long: bi(
+      "Beyond scans, the centre offers EEG (brain tracing) and EMG (nerve and muscle test), sonography and 2D Echo, a separate physiotherapy department for recovery, and counselling services for patients and families.",
+      "स्कॅनशिवाय येथे ईईजी (मेंदूचा आलेख), ईएमजी (नस व स्नायू तपासणी), सोनोग्राफी व 2D Echo, पुनर्वसनासाठी स्वतंत्र फिजीओथेरपी विभाग तसेच रुग्ण व कुटुंबीयांसाठी समुपदेशन सेवा उपलब्ध आहे."
+    ),
+    points: [
+      bi("EEG & EMG", "ईईजी व ईएमजी (मेंदूचा आलेख)"),
+      bi("Sonography & 2D Echo machine", "सोनोग्राफी व 2D Echo मशिन"),
+      bi("Separate physiotherapy department", "स्वतंत्र फिजीओथेरपी विभाग"),
+      bi("Counselling service", "समुपदेशन सेवा"),
     ],
-    isEmergency: false,
-  },
-  {
-    id: "mri-scan",
-    title: "MRI Scan",
-    slug: "mri-scan",
-    shortDescription: "Magnetic resonance imaging when requested for clinical assessment.",
-    fullDescription: "Magnetic resonance imaging (MRI) uses a magnetic field and radio waves to produce images and does not use ionising radiation. Suitability depends on safety screening, including information about implants, devices and metallic foreign bodies. Contrast may be used when clinically indicated. Patients should inform the team about possible pregnancy, kidney conditions or previous contrast reactions. Available examinations and timings must be confirmed with the hospital.",
-    icon: "Zap",
-    image: serviceIllustration,
-    features: [
-      "Review of the imaging request",
-      "Implant and device safety screening",
-      "Preparation information",
-      "MRI image acquisition",
-      "Radiology report",
-    ],
-    isEmergency: false,
   },
 ];
+
+export const getService = (slug: string) => services.find((s) => s.slug === slug);

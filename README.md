@@ -1,133 +1,41 @@
-# Ashwini Accident & Neuro Care Center — Website
+# Ashwini Accident & Neuro Care Center, Latur — Website
 
-A complete, production-ready hospital website built with **Next.js 15**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
+Next.js (App Router) · TypeScript · Tailwind CSS 3 · Framer Motion · English ⇄ मराठी
 
-## 🏥 About
-
-Premium healthcare website for **Ashwini Accident & Neuro Care Center, Latur, Maharashtra** — the Marathwada region's premier neurological hospital.
-
----
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js 18.17 or later
-- npm 9+ or yarn
-
-### Installation
-
+## Run
 ```bash
-# 1. Extract the ZIP and enter the project folder
-cd ashwini-neuro-care
-
-# 2. Install dependencies
 npm install
-
-# 3. Start the development server
-npm run dev
+cp .env.example .env.local     # set NEXT_PUBLIC_SITE_URL to the live domain
+npm run dev                    # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Production Build
-
-```bash
-npm run build
-npm start
+## Structure
+```
+src/
+  app/                 routes + SEO (layout, sitemap.ts, robots.ts, manifest.ts, JSON-LD)
+    page.tsx           Home
+    about/ services/ services/[slug]/ health-guide/ health-guide/[slug]/
+    doctors/ facilities/ contact/
+  components/
+    layout/            TopBar, Header, Footer, FloatingActions (WhatsApp/Call/Map), LanguageToggle
+    home/              Hero, Marquee, Glance (bento), SymptomNavigator, StrokeSection, TechTabs,
+                       CareJourney, DoctorsPreview, FaqSection, CtaSection
+    pages/             page bodies    ui/  AnimatedLogo, Reveal, CountUp, EcgLine, ...
+  data/                ALL content: site.ts (phones/address), services, guides, facilities, doctors, faqs
+  context/LanguageContext.tsx
 ```
 
----
+## How the English/Marathi translation stays correct
+Every text is written as a pair, side by side:
+* In components: `t("English text", "मराठी मजकूर")`
+* In data files: `bi("English", "मराठी")`
 
-## 📁 Project Structure
+When you edit a line, the other language is right next to it, and TypeScript refuses `bi()` with a missing language.
+The visitor's choice is remembered (EN | मराठी switch in the header).
 
-```
-ashwini-neuro-care/
-├── src/
-│   ├── app/                    # Next.js App Router pages
-│   │   ├── layout.tsx          # Root layout
-│   │   ├── page.tsx            # Home page
-│   │   ├── about/page.tsx
-│   │   ├── doctors/page.tsx
-│   │   ├── services/page.tsx
-│   │   ├── facilities/page.tsx
-│   │   ├── gallery/page.tsx
-│   │   ├── testimonials/page.tsx
-│   │   ├── contact/page.tsx
-│   │   ├── emergency/page.tsx
-│   │   ├── appointment/page.tsx
-│   │   ├── sitemap.ts
-│   │   ├── robots.ts
-│   │   ├── loading.tsx
-│   │   ├── error.tsx
-│   │   └── not-found.tsx
-│   ├── components/
-│   │   ├── layout/             # Header, Footer
-│   │   ├── ui/                 # Reusable UI components
-│   │   └── sections/           # Page sections
-│   ├── data/                   # Static data (doctors, services, etc.)
-│   ├── lib/                    # Utilities and config
-│   ├── types/                  # TypeScript interfaces
-│   └── styles/                 # Global CSS
-├── public/                     # Static assets
-├── next.config.ts
-├── tailwind.config.ts
-├── tsconfig.json
-└── package.json
-```
-
----
-
-## 📄 Pages
-
-| Page | Route | Description |
-|------|-------|-------------|
-| Home | `/` | Hero, stats, about snippet, services, doctors, testimonials |
-| About | `/about` | Hospital story, values, timeline |
-| Doctors | `/doctors` | Full doctor profiles |
-| Services | `/services` | All 8 medical services |
-| Facilities | `/facilities` | Infrastructure details |
-| Gallery | `/gallery` | Filterable photo gallery with lightbox |
-| Testimonials | `/testimonials` | Patient reviews |
-| Contact | `/contact` | Contact form + info |
-| Emergency | `/emergency` | 24/7 emergency info |
-| Appointment | `/appointment` | Full booking form |
-
----
-
-## 🎨 Tech Stack
-
-- **Next.js 15** — App Router, Server Components
-- **TypeScript** — Full type safety
-- **Tailwind CSS** — Utility-first styling
-- **Framer Motion** — Animations
-- **Lucide React** — Icons
-- **React Hook Form + Zod** — Form validation
-
----
-
-## ⚙️ Customisation
-
-1. **Hospital details** — edit `src/lib/utils.ts` (`SITE_CONFIG`)
-2. **Doctors** — edit `src/data/doctors.ts`
-3. **Services** — edit `src/data/services.ts`
-4. **Colours** — edit `tailwind.config.ts`
-5. **SEO** — edit `src/app/layout.tsx` metadata + `src/app/sitemap.ts`
-
----
-
-## 📞 Contact Integration
-
-Update `.env.local` with real values:
-
-```env
-NEXT_PUBLIC_PHONE_PRIMARY=+91-XXXXXXXXXX
-NEXT_PUBLIC_PHONE_EMERGENCY=+91-XXXXXXXXXX
-NEXT_PUBLIC_WHATSAPP=91XXXXXXXXXX
-NEXT_PUBLIC_EMAIL=info@yourhospital.com
-```
-
----
-
-## 📝 License
-
-Built for Ashwini Accident & Neuro Care Center, Latur. All rights reserved.
+## Things to update
+* `src/data/site.ts` — phone numbers, WhatsApp number (`whatsapp`), map link
+* `src/data/doctors.ts` — doctors (add `image` for Dr. Geeta when a photo is available)
+* `NEXT_PUBLIC_SITE_URL` — your final domain
+* Content comes from the hospital brochure; have the hospital confirm it before launch.
