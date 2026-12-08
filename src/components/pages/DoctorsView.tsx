@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocalLink";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Award, CalendarCheck, CheckCircle2, GraduationCap, Phone, ScanLine, Stethoscope, Quote, Brain, ArrowDown } from "lucide-react";
+import { Award, CalendarCheck, CheckCircle2, GraduationCap, Phone, ScanLine, Stethoscope, Quote, Brain, ArrowDown, ArrowRight } from "lucide-react";
 import { useLang } from "@/context/LanguageContext";
-import { doctors, type Doctor } from "@/data/doctors";
+import { doctorPath, doctors, type Doctor } from "@/data/doctors";
 import { site } from "@/data/site";
 import { DoctorPhoto } from "@/components/ui/DoctorPhoto";
 import { CtaSection } from "@/components/home/CtaSection";
@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 type Tab = "treats" | "qual";
 
-function Profile({ d, index }: { d: Doctor; index: number }) {
+export function Profile({ d, index, asPage = false }: { d: Doctor; index: number; asPage?: boolean }) {
   const { t, b } = useLang();
   const [tab, setTab] = useState<Tab>("treats");
   const flip = index % 2 === 1;
@@ -63,8 +63,20 @@ function Profile({ d, index }: { d: Doctor; index: number }) {
           <span className={cn("inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em]", accent === "sage" ? "bg-sage-100 text-sage-700" : "bg-blush-100 text-blush-600")}>
             <Stethoscope className="h-3.5 w-3.5" /> {b(d.role)}
           </span>
-          <h2 className="font-display mt-4 text-3xl font-semibold leading-tight text-ink-900 sm:text-[2.6rem]">{b(d.name)}</h2>
+          {asPage ? (
+            <h1 className="font-display mt-4 text-3xl font-semibold leading-tight text-ink-900 sm:text-[2.6rem]">{b(d.name)}</h1>
+          ) : (
+            <h2 className="font-display mt-4 text-3xl font-semibold leading-tight text-ink-900 sm:text-[2.6rem]">
+              <Link href={doctorPath(d)} className="hover:text-sage-700">{b(d.name)}</Link>
+            </h2>
+          )}
           <p className="mt-2 text-base font-semibold text-sage-700">{d.degrees}</p>
+          {(d.registration || d.opd) && (
+            <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-ink-700">
+              {d.registration && <div><dt className="inline font-semibold">{t("MMC Reg. No.", "एमएमसी नोंदणी क्र.")}: </dt><dd className="inline">{d.registration}</dd></div>}
+              {d.opd && <div><dt className="inline font-semibold">{t("OPD", "ओपीडी")}: </dt><dd className="inline">{b(d.opd)}</dd></div>}
+            </dl>
+          )}
 
           <p className="mt-5 text-lg leading-relaxed text-ink-700">{b(d.about)}</p>
 
@@ -128,6 +140,7 @@ function Profile({ d, index }: { d: Doctor; index: number }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/contact#appointment" className="btn-blush"><CalendarCheck className="h-4 w-4" /> {t("Book appointment", "अपॉइंटमेंट घ्या")}</Link>
             <a href={`tel:${site.landline.tel}`} className="btn-ghost"><Phone className="h-4 w-4" /> {site.landline.display}</a>
+            {!asPage && <Link href={doctorPath(d)} className="btn-ghost">{t("Full profile", "संपूर्ण माहिती")} <ArrowRight className="h-4 w-4" /></Link>}
           </div>
         </motion.div>
       </div>

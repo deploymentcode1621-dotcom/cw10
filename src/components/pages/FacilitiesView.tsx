@@ -31,7 +31,7 @@ export function FacilitiesView() {
           </div>
           <Reveal className="relative mt-14 overflow-hidden rounded-[2.5rem] shadow-lift">
             <div className="relative aspect-[16/8]">
-              <Image src="/images/cathlab-team.jpg" alt="Team in the Cath Lab with the DSA machine" fill sizes="100vw" className="object-cover" />
+              <Image src="/images/cathlab-team.jpg" alt="Cath Lab team with the Philips Azurion DSA machine at Ashwini Neuro Care, Latur" fill sizes="100vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-ink-900/70 to-transparent" />
               <p className="font-display absolute bottom-6 left-6 right-6 text-2xl font-semibold text-white sm:text-3xl">{t("Cath Lab & DSA – Philips Azurion 5M20", "कॅथ लॅब व डीएसए – फिलिप्स अझुरियन ५एम२०")}</p>
             </div>

@@ -76,7 +76,7 @@ export function TechTabs() {
           <motion.div key={tab.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.4 }}
             className="card mt-8 grid overflow-hidden lg:grid-cols-[0.9fr_1.1fr]">
             <div className="relative min-h-[260px] bg-gradient-to-br from-sage-700 to-ink-800 p-8 text-white sm:p-10">
-              {tab.image && <Image src={tab.image} alt="Cath lab team with the Philips Azurion machine" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover opacity-30 mix-blend-luminosity" />}
+              {tab.image && <Image src={tab.image} alt="Cath Lab team with the Philips Azurion 5M20 DSA machine at Ashwini Neuro Care, Latur" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover opacity-30 mix-blend-luminosity" />}
               <div className="relative">
                 <span className="flex h-16 w-16 items-center justify-center rounded-3xl bg-white/15"><Icon name={tab.icon} className="h-8 w-8" /></span>
                 <h3 className="font-display mt-6 text-3xl font-semibold">{b(tab.label)}</h3>

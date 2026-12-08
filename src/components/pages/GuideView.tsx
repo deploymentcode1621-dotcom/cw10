@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocalLink";
 import { motion } from "framer-motion";
 import { AlertTriangle, ArrowRight, Ban, Check, HeartPulse, Phone, Siren } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
@@ -10,6 +10,7 @@ import { useLang } from "@/context/LanguageContext";
 import { guides, type Guide } from "@/data/guides";
 import { site } from "@/data/site";
 import { CtaSection } from "@/components/home/CtaSection";
+import { MedicalReview } from "@/components/ui/MedicalReview";
 
 export function GuideView({ guide: g }: { guide: Guide }) {
   const { t, b } = useLang();
@@ -37,6 +38,7 @@ export function GuideView({ guide: g }: { guide: Guide }) {
       <section className="section-y">
         <div className="container-x grid gap-12 lg:grid-cols-[1.25fr_0.75fr]">
           <div>
+            <MedicalReview reviewKey={`guide:${g.slug}`} className="mb-6" />
             <Reveal><p className="text-lg leading-relaxed text-ink-700">{b(g.intro)}</p></Reveal>
 
             <Reveal className="mt-12">

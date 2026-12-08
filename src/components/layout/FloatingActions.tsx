@@ -3,7 +3,7 @@
 import { MapPin, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/Icon";
 import { useLang } from "@/context/LanguageContext";
-import { site, waLink } from "@/data/site";
+import { directionsUrl, site, waLink } from "@/data/site";
 
 function Fab({ href, label, className, children, external }: { href: string; label: string; className: string; children: React.ReactNode; external?: boolean }) {
   return (
@@ -25,8 +25,8 @@ function Fab({ href, label, className, children, external }: { href: string; lab
 export function FloatingActions() {
   const { t } = useLang();
   return (
-    <div className="fixed bottom-5 right-4 z-40 flex flex-col items-center gap-3 sm:right-6">
-      <Fab href={site.mapsUrl} external label={t("Find us on Google Maps", "गुगल मॅपवर मार्ग पाहा")} className="bg-white text-[#EA4335] ring-1 ring-black/5">
+    <div className="fixed bottom-5 right-4 z-40 hidden flex-col items-center gap-3 sm:right-6 md:flex">
+      <Fab href={directionsUrl()} external label={t("Find us on Google Maps", "गुगल मॅपवर मार्ग पाहा")} className="bg-white text-[#EA4335] ring-1 ring-black/5">
         <MapPin className="h-6 w-6" fill="currentColor" fillOpacity={0.15} />
       </Fab>
       <Fab href={`tel:${site.landline.tel}`} label={t("Call us", "फोन करा") + ` ${site.landline.display}`} className="bg-sage-600 text-white">

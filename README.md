@@ -26,16 +26,29 @@ src/
   context/LanguageContext.tsx
 ```
 
+## Before launch
+See **HOSPITAL-INPUT-NEEDED.md** (what the hospital must confirm, launch steps) and **SEO-CHANGES.md** (what changed).
+
+## English and Marathi URLs
+English pages live at `/…`, Marathi at `/mr/…` (e.g. `/services/stroke-care` and `/mr/services/stroke-care`).
+The language comes from the URL. Route files are thin; page logic is in `src/routes/index.tsx`.
+Use `import Link from "@/components/ui/LocalLink"` in components so links stay in the visitor's language.
+
+## Adding a health article (2 per month recommended)
+1. Add an entry to `src/data/guides.ts` (English + Marathi) and a title/description in `src/data/seo.ts` → `guideSeo`.
+2. After a doctor reviews it, add `"guide:<slug>": { doctorId, date }` in `src/data/review.ts`.
+3. Update `CONTENT_UPDATED` in `src/app/sitemap.ts`. The page, Marathi page, sitemap and schema are created automatically.
+
 ## How the English/Marathi translation stays correct
 Every text is written as a pair, side by side:
 * In components: `t("English text", "मराठी मजकूर")`
 * In data files: `bi("English", "मराठी")`
 
 When you edit a line, the other language is right next to it, and TypeScript refuses `bi()` with a missing language.
-The visitor's choice is remembered (EN | मराठी switch in the header).
+The EN | मराठी switch in the header links to the same page in the other language.
 
 ## Things to update
-* `src/data/site.ts` — phone numbers, WhatsApp number (`whatsapp`), map link
+* `src/data/site.ts` — address, phone numbers + labels, OPD hours, accreditations, social links, insurers, Google profile link
 * `src/data/doctors.ts` — doctors (add `image` for Dr. Geeta when a photo is available)
 * `NEXT_PUBLIC_SITE_URL` — your final domain
 * Content comes from the hospital brochure; have the hospital confirm it before launch.

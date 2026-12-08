@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocalLink";
 import { motion } from "framer-motion";
 import { ArrowRight, Siren } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";

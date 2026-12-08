@@ -5,7 +5,7 @@ import { CalendarCheck, Check, FileText, CreditCard, MapPin, Navigation, Phone, 
 import { useLang } from "@/context/LanguageContext";
 import { WhatsAppIcon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
-import { site, waLink } from "@/data/site";
+import { directionsUrl, site, waLink } from "@/data/site";
 
 export function CtaSection() {
   const { t, b } = useLang();
@@ -14,7 +14,7 @@ export function CtaSection() {
     { href: `tel:${site.strokeHelpline.tel}`, icon: Siren, label: t("Stroke helpline", "स्ट्रोक हेल्पलाइन"), value: site.strokeHelpline.display, note: t("For sudden stroke signs", "स्ट्रोकच्या अचानक लक्षणांसाठी"), cls: "from-alert-600 to-alert-700 text-white", pulse: true },
     { href: `tel:${site.landline.tel}`, icon: Phone, label: t("Emergency & ambulance", "आपत्कालीन व रुग्णवाहिका"), value: site.landline.display, note: t("24-hour ambulance service", "२४ तास रुग्णवाहिका"), cls: "from-sage-600 to-sage-700 text-white" },
     { href: waLink(t("Hello, I would like to book an appointment.", "नमस्कार, मला अपॉइंटमेंट घ्यायची आहे.")), icon: WhatsAppIcon, label: t("WhatsApp us", "व्हॉट्सॲप करा"), value: site.mobile1.display, note: t("Questions & appointments", "प्रश्न व अपॉइंटमेंट"), cls: "from-[#25D366] to-[#1da851] text-white", ext: true },
-    { href: site.mapsUrl, icon: Navigation, label: t("Get directions", "मार्ग पाहा"), value: t("Ausa Road, Latur", "औसा रोड, लातूर"), note: t("Open in Google Maps", "गुगल मॅपमध्ये उघडा"), cls: "from-blush-500 to-blush-600 text-white", ext: true },
+    { href: directionsUrl(), icon: Navigation, label: t("Get directions", "मार्ग पाहा"), value: t("Ausa Road, Latur", "औसा रोड, लातूर"), note: t("Open in Google Maps", "गुगल मॅपमध्ये उघडा"), cls: "from-blush-500 to-blush-600 text-white", ext: true },
   ];
 
   const bring = [

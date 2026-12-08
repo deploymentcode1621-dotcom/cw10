@@ -1,16 +1,19 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocalLink";
 import { ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useLang } from "@/context/LanguageContext";
 
 export function PageHero({
-  eyebrow, title, subtitle, crumbs = [], tone = "sage",
+  eyebrow, title, subtitle, crumbs = [], tone = "sage", titleAs = "h1",
 }: {
   eyebrow?: string; title: string; subtitle?: string;
   crumbs?: { label: string; href?: string }[]; tone?: "sage" | "alert";
+  /** use "p" when the page's <h1> is further down */
+  titleAs?: "h1" | "p";
 }) {
+  const Title = titleAs;
   const { t } = useLang();
   return (
     <section className={`relative overflow-hidden ${tone === "alert" ? "bg-gradient-to-br from-alert-50 via-white to-blush-50" : "bg-gradient-to-br from-sage-100 via-cream to-blush-50"}`}>
@@ -29,7 +32,7 @@ export function PageHero({
         </nav>
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-3xl">
           {eyebrow && <span className={`eyebrow ${tone === "alert" ? "!bg-alert-50 !text-alert-600" : ""}`}>{eyebrow}</span>}
-          <h1 className="font-display mt-4 text-4xl font-semibold leading-tight text-ink-900 sm:text-5xl">{title}</h1>
+          <Title className="font-display mt-4 text-4xl font-semibold leading-tight text-ink-900 sm:text-5xl">{title}</Title>
           {subtitle && <p className="mt-4 text-lg text-ink-700/80">{subtitle}</p>}
         </motion.div>
       </div>

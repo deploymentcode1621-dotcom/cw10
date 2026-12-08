@@ -1,25 +1,25 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocalLink";
 import { motion } from "framer-motion";
 import { ArrowRight, CalendarCheck, Phone, ShieldCheck, Siren } from "lucide-react";
 import { useLang } from "@/context/LanguageContext";
-import { site } from "@/data/site";
+import { confirmedAccreditations, site } from "@/data/site";
 
 export function Hero() {
-  const { t } = useLang();
+  const { t, b } = useLang();
   return (
     <section className="relative isolate overflow-hidden bg-ink-900">
       {/* background video (muted, looping, no controls) */}
       <video
         className="absolute inset-0 -z-20 h-full w-full object-cover"
         src="/videos/hero.mp4"
-        poster="/videos/hero-poster.jpg"
+        poster="/videos/hero-poster.webp"
         autoPlay
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
         aria-hidden="true"
         tabIndex={-1}
       />
@@ -28,8 +28,11 @@ export function Hero() {
       <div className="container-x relative flex min-h-[calc(100svh-2.25rem)] items-center pb-20 pt-28 lg:pt-24">
         <div className="max-w-2xl [text-shadow:0_2px_14px_rgba(0,0,0,0.45)]">
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap gap-2">
-            <span className="eyebrow !bg-white/90"><ShieldCheck className="h-3.5 w-3.5" /> NABH {t("Pre-Accredited", "प्री-ॲक्रेडिटेड")}</span>
-            <span className="eyebrow !bg-white/90 !text-blush-600">ISO 9001:2015 {t("Certified", "प्रमाणित")}</span>
+            {/* Accreditation badges appear only after the hospital confirms a valid certificate (src/data/site.ts) */}
+            {confirmedAccreditations().map((a, i) => (
+              <span key={a.name} className={`eyebrow !bg-white/90 ${i % 2 ? "!text-blush-600" : ""}`}><ShieldCheck className="h-3.5 w-3.5" /> {b(a.label)}</span>
+            ))}
+            <span className="eyebrow !bg-white/90 !text-alert-600"><Siren className="h-3.5 w-3.5" /> {t("24-hour emergency & ambulance", "२४ तास आपत्कालीन सेवा व रुग्णवाहिका")}</span>
           </motion.div>
 
           <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.8 }}
@@ -55,9 +58,8 @@ export function Hero() {
           </motion.div>
 
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-white">
-            <a href={`tel:${site.landline.tel}`} className="flex items-center gap-2 hover:text-sage-200"><Phone className="h-4 w-4 text-sage-200" />{site.landline.display}</a>
-            <a href={`tel:${site.mobile1.tel}`} className="hover:text-sage-200">{site.mobile1.display}</a>
-            <a href={`tel:${site.mobile2.tel}`} className="hover:text-sage-200">{site.mobile2.display}</a>
+            <a href={`tel:${site.landline.tel}`} className="flex items-center gap-2 hover:text-sage-200"><Phone className="h-4 w-4 text-sage-200" /><span><span className="text-white/75">{b(site.landline.label)}:</span> <b>{site.landline.display}</b></span></a>
+            <a href={`tel:${site.mobile1.tel}`} className="hover:text-sage-200"><span className="text-white/75">{b(site.mobile1.label)}:</span> {site.mobile1.display}</a>
           </motion.div>
         </div>
 

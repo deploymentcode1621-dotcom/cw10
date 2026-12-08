@@ -1,4 +1,5 @@
 import { bi, type Bi } from "./bi";
+import { site } from "./site";
 
 export const faqs: { q: Bi; a: Bi; tag?: "stroke" }[] = [
   {
@@ -59,16 +60,20 @@ export const faqs: { q: Bi; a: Bi; tag?: "stroke" }[] = [
   },
   {
     q: bi("Where is Ashwini Accident & Neuro Care Center located?", "अश्विनी ॲक्सिडेंट अँड न्यूरो केअर सेंटर कोठे आहे?"),
+    a: bi(`${site.address.en}, ${site.landmark.en}.`, `${site.address.mr}, ${site.landmark.mr}.`),
+  },
+  {
+    q: bi("What are the OPD timings?", "ओपीडीची वेळ काय आहे?"),
     a: bi(
-      "Sadbhavana Nagar, Ausa Road, Latur – 413512, beside Patil Plaza and opposite Bank of Baroda.",
-      "सद्भावना नगर, औसा रोड, लातूर – ४१३५१२, पाटील प्लाझा शेजारी आणि बँक ऑफ बडोदा समोर."
+      `${site.opdHours.map((h) => h.label.en).join("; ")}. ${site.opdClosedNote.en}. Emergency care and the ambulance are available 24 hours on all days: call ${site.landline.display}.`,
+      `${site.opdHours.map((h) => h.label.mr).join("; ")}. ${site.opdClosedNote.mr}. आपत्कालीन सेवा व रुग्णवाहिका सर्व दिवस २४ तास उपलब्ध: ${site.landline.display} वर फोन करा.`
     ),
   },
   {
     q: bi("Is cashless insurance available?", "कॅशलेस इन्शूरन्स सुविधा उपलब्ध आहे का?"),
     a: bi(
-      "Yes. Cashless insurance facility is available at the centre. Please call the front desk before admission to confirm your insurer and policy details.",
-      "होय. केंद्रात कॅशलेस इन्शूरन्स सुविधा उपलब्ध आहे. प्रवेशापूर्वी आपली विमा कंपनी व पॉलिसीची माहिती निश्चित करण्यासाठी रिसेप्शनला फोन करा."
+      `Yes. Cashless insurance facility is available at the centre.${site.insurers.length ? ` Partners include: ${site.insurers.join(", ")}.` : ""} Please call the front desk before admission to confirm your insurer and policy details.`,
+      `होय. केंद्रात कॅशलेस इन्शूरन्स सुविधा उपलब्ध आहे.${site.insurers.length ? ` भागीदार: ${site.insurers.join(", ")}.` : ""} प्रवेशापूर्वी आपली विमा कंपनी व पॉलिसीची माहिती निश्चित करण्यासाठी रिसेप्शनला फोन करा.`
     ),
   },
   {

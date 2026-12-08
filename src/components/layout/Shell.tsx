@@ -7,6 +7,9 @@ import { TopBar } from "./TopBar";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { FloatingActions } from "./FloatingActions";
+import { MobileActionBar } from "./MobileActionBar";
+import { usePathname } from "next/navigation";
+import { langFromPath } from "@/lib/i18n";
 
 function Progress() {
   const { scrollYProgress } = useScroll();
@@ -15,14 +18,19 @@ function Progress() {
 }
 
 export function Shell({ children }: { children: ReactNode }) {
+  const lang = langFromPath(usePathname());
   return (
     <LanguageProvider>
-      <Progress />
-      <TopBar />
-      <Header />
-      <main id="main">{children}</main>
-      <Footer />
-      <FloatingActions />
+      {/* lang on the wrapper so the server HTML of /mr pages is marked as Marathi */}
+      <div lang={lang} className="pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0">
+        <Progress />
+        <TopBar />
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <FloatingActions />
+        <MobileActionBar />
+      </div>
     </LanguageProvider>
   );
 }

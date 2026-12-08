@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocalLink";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { Icon } from "@/components/ui/Icon";
 import { useLang } from "@/context/LanguageContext";
+import { site } from "@/data/site";
 import { services } from "@/data/services";
 import { CtaSection } from "@/components/home/CtaSection";
 
@@ -16,7 +17,7 @@ export function ServicesIndex() {
       <PageHero
         eyebrow={t("Our services", "आमच्या सेवा")}
         title={t("Care for the brain, spine and accident victims", "मेंदू, मणका व अपघातग्रस्तांसाठी उपचार")}
-        subtitle={t("Stroke care, trauma, endoscopic surgery, imaging, ICU, physiotherapy and counselling — all at Sadbhavana Nagar, Ausa Road, Latur.", "स्ट्रोक उपचार, ट्रॉमा, एन्डोस्कोपिक शस्त्रक्रिया, इमेजिंग, आयसीयू, फिजीओथेरपी व समुपदेशन — सर्व काही सद्भावना नगर, औसा रोड, लातूर येथे.")}
+        subtitle={t(`Stroke care, trauma, endoscopic surgery, imaging, ICU, physiotherapy and counselling — all at ${site.addressParts.street}, Latur.`, `स्ट्रोक उपचार, ट्रॉमा, एन्डोस्कोपिक शस्त्रक्रिया, इमेजिंग, आयसीयू, फिजीओथेरपी व समुपदेशन — सर्व काही ${site.addressParts.streetMr}, लातूर येथे.`)}
         crumbs={[{ label: t("Services", "सेवा") }]}
       />
       <section className="section-y">

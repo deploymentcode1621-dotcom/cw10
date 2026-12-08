@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocalLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -10,10 +10,12 @@ import { LanguageToggle } from "./LanguageToggle";
 import { navItems } from "@/data/navigation";
 import { useLang } from "@/context/LanguageContext";
 import { cn } from "@/lib/utils";
+import { stripLang } from "@/lib/i18n";
 
 export function Header() {
   const { t, b } = useLang();
-  const pathname = usePathname();
+  const fullPath = usePathname() || "/";
+  const pathname = stripLang(fullPath);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
@@ -27,9 +29,9 @@ export function Header() {
   }, []);
 
   // close menus when the route changes (state reset during render, no effect needed)
-  const [lastPath, setLastPath] = useState(pathname);
-  if (lastPath !== pathname) {
-    setLastPath(pathname);
+  const [lastPath, setLastPath] = useState(fullPath);
+  if (lastPath !== fullPath) {
+    setLastPath(fullPath);
     setOpen(false);
     setHover(null);
   }

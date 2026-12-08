@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/LocalLink";
 import { motion } from "framer-motion";
 import { ArrowRight, Brain, HeartPulse, Microscope, Phone, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { useLang } from "@/context/LanguageContext";

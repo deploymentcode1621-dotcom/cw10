@@ -2,6 +2,10 @@ import { bi, type Bi } from "./bi";
 
 export interface Doctor {
   id: string;
+  /** URL slug: /doctors/<slug> */
+  slug: string;
+  /** schema.org medicalSpecialty value */
+  specialty: string;
   name: Bi;
   degrees: string;
   role: Bi;
@@ -23,12 +27,29 @@ export interface Doctor {
   treats: Bi[];
   /** short highlight chips */
   highlights: Bi[];
+  /**
+   * Maharashtra Medical Council registration number. Shown and added to schema ONLY when filled in,
+   * and only with the doctor's consent. TODO(hospital)
+   */
+  registration?: string;
+  /** OPD days / timings for this doctor. Shown only when filled in. TODO(hospital) */
+  opd?: Bi;
+  /** services this doctor leads (service slugs) for internal links */
+  services: string[];
 }
+
+export const doctorPath = (d: Pick<Doctor, "slug">) => `/doctors/${d.slug}`;
+export const getDoctor = (slug: string) => doctors.find((d) => d.slug === slug);
 
 /** Names, degrees and roles are from the hospital brochure cover. Please have the hospital confirm before launch. */
 export const doctors: Doctor[] = [
   {
     id: "dr-sudhir",
+    slug: "dr-sudhir-fattepurkar",
+    specialty: "Neurosurgery",
+    services: ["stroke-care", "head-injury-trauma", "brain-tumour-surgery", "spine-surgery"],
+    // registration: "",   // TODO(hospital): MMC registration no. (with consent)
+    // opd: bi("Mon – Sat, 11 AM – 4 PM", "सोम – शनि, सकाळी ११ ते दुपारी ४"),   // TODO(hospital)
     name: bi("Dr. Sudhir Chandrakant Fattepurkar", "डॉ. सुधीर चंद्रकांत फत्तेपूरकर"),
     degrees: "M.B.B.S., M.S., M.Ch. (Neurosurgery) Mumbai",
     role: bi("Brain & Spine Specialist (Neurosurgeon)", "मेंदू व मणक्याचे तज्ञ (न्यूरोसर्जन)"),
@@ -69,6 +90,10 @@ export const doctors: Doctor[] = [
   },
   {
     id: "dr-geeta",
+    slug: "dr-geeta-fattepurkar",
+    specialty: "Radiology",
+    services: ["mri-ct-imaging", "diagnostics-rehab"],
+    // registration: "",   // TODO(hospital): MMC registration no. (with consent)
     name: bi("Dr. (Mrs.) Geeta Sudhir Fattepurkar", "डॉ. सौ. गीता सुधीर फत्तेपूरकर"),
     degrees: "M.B.B.S., D.G.O., D.M.R.E.",
     role: bi("Radiologist", "रेडिओलॉजिस्ट"),

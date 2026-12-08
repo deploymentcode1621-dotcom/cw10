@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/LocalLink";
 import { ArrowUpRight, Clock, MapPin, Phone, Siren, Sparkles } from "lucide-react";
 import { AnimatedLogo } from "@/components/ui/AnimatedLogo";
 import { WhatsAppIcon } from "@/components/ui/Icon";
 import { useLang } from "@/context/LanguageContext";
-import { site, waLink } from "@/data/site";
+import { confirmedAccreditations, site, waLink } from "@/data/site";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { services } from "@/data/services";
 import { guides } from "@/data/guides";
 
@@ -59,10 +60,17 @@ export function Footer() {
               "अश्विनी ॲक्सिडेंट अँड न्यूरो केअर सेंटर, लातूर येथे स्ट्रोक उपचार, हेड इंजुरी व अपघात उपचार, एन्डोस्कोपिक ब्रेन व स्पाईन सर्जरी, कॅथ लॅब, एमआरआय, सीटी आणि वातानुकुलीत आयसीयू उपलब्ध आहे."
             )}
           </p>
-          <div className="mt-6 flex flex-wrap gap-2 text-[11px] font-semibold">
-            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5">NABH {t("Pre-Accredited", "प्री-ॲक्रेडिटेड")}</span>
-            <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5">ISO 9001:2015 {t("Certified", "प्रमाणित")}</span>
-          </div>
+          {/* Badges are shown only when confirmed in src/data/site.ts (accreditations) */}
+          {confirmedAccreditations().length > 0 && (
+            <div className="mt-6 flex flex-wrap gap-2 text-[11px] font-semibold">
+              {confirmedAccreditations().map((a) => (
+                <span key={a.name} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5">
+                  {b(a.label)}{a.certificateNo ? ` · ${a.certificateNo}` : ""}{a.validUntil ? ` · ${t("valid till", "वैधता")} ${a.validUntil}` : ""}
+                </span>
+              ))}
+            </div>
+          )}
+          <SocialLinks />
         </div>
 
         <div className="lg:col-span-2">
@@ -90,8 +98,25 @@ export function Footer() {
           <h3 className="mb-4 text-sm font-bold uppercase tracking-widest text-white">{t("Visit & Call", "भेट द्या व संपर्क करा")}</h3>
           <ul className="space-y-3.5 text-sm text-sage-100/80">
             <li className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blush-300" /><span>{b(site.address)}<br /><span className="text-sage-300/80">{b(site.landmark)}</span></span></li>
-            <li className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-blush-300" /><span className="space-x-2"><a className="hover:text-white" href={`tel:${site.landline.tel}`}>{site.landline.display}</a><span>|</span><a className="hover:text-white" href={`tel:${site.mobile1.tel}`}>{site.mobile1.display}</a><br /><a className="hover:text-white" href={`tel:${site.mobile2.tel}`}>{site.mobile2.display}</a></span></li>
-            <li className="flex gap-3"><Clock className="mt-0.5 h-4 w-4 shrink-0 text-blush-300" /><span>{t("24-hour ambulance service", "२४ तास रुग्णवाहिका सेवा")}</span></li>
+            <li className="flex gap-3">
+              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-blush-300" />
+              <span className="space-y-1">
+                {[site.landline, site.strokeHelpline, site.mobile1, site.mobile2].map((p, i) => (
+                  <span key={p.tel} className="block">
+                    <span className="text-sage-300/80">{b(p.label)}:</span>{" "}
+                    <a className={i === 0 ? "font-bold text-white hover:underline" : "hover:text-white"} href={`tel:${p.tel}`}>{p.display}</a>
+                  </span>
+                ))}
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-blush-300" />
+              <span className="space-y-1">
+                <span className="block font-semibold text-white">{t("Emergency & ambulance: 24 hours, all days", "आपत्कालीन व रुग्णवाहिका: २४ तास, सर्व दिवस")}</span>
+                {site.opdHours.map((h) => <span key={h.label.en} className="block">{b(h.label)}</span>)}
+                <span className="block text-sage-300/80">{b(site.opdClosedNote)}</span>
+              </span>
+            </li>
           </ul>
           <a href={waLink()} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white transition hover:scale-105">
             <WhatsAppIcon className="h-5 w-5" /> {t("Chat on WhatsApp", "व्हॉट्सॲपवर चॅट करा")}
@@ -128,6 +153,10 @@ export function Footer() {
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-1 py-3 text-center text-[11px] text-sage-200/60 sm:flex-row sm:text-left">
           <p>© {year} {t("Ashwini Neuro Care, Latur", "अश्विनी न्यूरो केअर, लातूर")}</p>
+          <p className="flex gap-4">
+            <Link href="/privacy-policy" className="hover:text-white hover:underline">{t("Privacy Policy", "गोपनीयता धोरण")}</Link>
+            <Link href="/terms" className="hover:text-white hover:underline">{t("Terms of Use", "वापराच्या अटी")}</Link>
+          </p>
           <p>{t("Website by", "वेबसाइट")} <a href={site.developer.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-sage-100 hover:underline">CodeWinX</a></p>
         </div>
       </div>

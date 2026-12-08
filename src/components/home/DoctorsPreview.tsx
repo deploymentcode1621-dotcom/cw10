@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/LocalLink";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/context/LanguageContext";
 import { SectionHeading } from "@/components/ui/SectionHeading";
